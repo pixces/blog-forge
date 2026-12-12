@@ -17,6 +17,7 @@ export default defineEval({
         t.calledSubagent("writer");
         t.calledSubagent("editor");
         t.calledTool("save_desk");
+        t.notCalledTool("save_post");
         t.event("subagent.called");
         t.check(
           t.reply,

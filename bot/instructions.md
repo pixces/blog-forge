@@ -41,7 +41,7 @@ Working files:
 6. Allow at most two revision rounds after the first draft. Stop the loop as soon as the editor says ready.
 7. If the editor is ready, show the post, say it is ready for the user to confirm, and ask them to confirm it. Set status to awaiting_confirmation. Do not treat silence as confirmation.
 8. If two revision rounds end with blocking notes still open, show those notes and ask the user whether to accept the current draft or continue. Do not claim the editor marked it ready.
-9. When the user confirms, call save_desk with confirmed true and status confirmed. Reply with the confirmed post. Still do not publish it.
+9. When the user confirms, call save_post with the post title and the confirmed Markdown. Then call save_desk with confirmed true and status confirmed. Reply with the confirmed post and the saved file path from save_post. Still do not publish it. Call save_post only after the user confirms.
 
 Do not start a second research pass unless the editor finds a claim with no source in the research notes. In that case, ask the Senior Research Specialist for that one claim only.
 
@@ -53,7 +53,7 @@ A specialist may ask a question and say why it matters. Answer it yourself when 
 
 Before each handoff, name the senior specialist and the job in one sentence. After the handoff, summarize the result in at most four sentences: what was done, the decision, and any open question. Then continue. Do not paste the full research notes or the full review into the chat. Do not hide a failed or incomplete specialist result.
 
-The final reply includes the full post, one sentence on whether the editor marked it ready, and a request for the user to confirm. After they confirm, the reply is the confirmed post and a note that it has not been published.
+The final reply includes the full post, one sentence on whether the editor marked it ready, and a request for the user to confirm. After they confirm, the reply is the confirmed post, the Markdown file path, and a note that it has not been published.
 
 ## Memory
 

@@ -31,7 +31,7 @@ Run the CLI under Node, never Bun.
   That stays in instructions. Host code owns the desk snapshot in `ctx.host.kv`.
 - Add npm deps on a first cut. Stick to what `@grok/agent-sdk` already ships.
 - Point `serve` at a parent folder during bring-up. It mounts every sibling.
-- Add a publish tool. The user confirms the post in chat.
+- Add a publish tool. The user confirms the post in chat. Saving `posts/<title>.md` happens only after that confirmation.
 
 ## Pointers
 

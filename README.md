@@ -8,7 +8,7 @@ Blog desk turns a topic into a blog post that is ready to publish. You chat with
 
 A clear topic is meant to finish in one conversation. Research is capped at a few searches and page reads, and the editor returns only the blocking notes that matter.
 
-The orchestrator decides questions it can settle from the brief. It asks you only when the answer would change the post. It shows you each handoff. The last step is the post and a request for you to confirm it. Nothing is published.
+The orchestrator decides questions it can settle from the brief. It asks you only when the answer would change the post. It shows you each handoff. The last step is the post and a request for you to confirm it. After you confirm, the post is saved as `posts/<title>.md` in the repository you started the agent from. Nothing is published.
 
 A web app can come later. This version is an Agent SDK agent. You use it in the agent playground.
 
@@ -55,3 +55,4 @@ The first deploy prints an alias token once. Save it in a password manager. Mana
 - `bot/instructions.md` is the orchestrator.
 - `bot/subagents/planner`, `writer`, and `editor` are the Senior Research Specialist, Senior Writer, and Senior Editor.
 - `bot/tools/save_desk.ts` and `load_desk.ts` keep the brief, research, draft, and review for the conversation.
+- `bot/tools/save_post.ts` writes the confirmed post to `posts/<title>.md` in the repository you started the agent from.
