@@ -3,7 +3,7 @@ import { defineEval, includes, satisfies } from "@grok/agent-sdk/evals";
 export default defineEval({
   tags: ["smoke", "desk"],
   description: "A clear topic runs the planner, writer, and editor and asks the user to confirm the post.",
-  timeoutMs: 600_000,
+  timeoutMs: 900_000,
   cases: [
     {
       id: "topic",

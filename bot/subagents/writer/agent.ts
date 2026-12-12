@@ -2,5 +2,5 @@ import { defineAgent } from "@grok/agent-sdk";
 
 export default defineAgent({
   description:
-    "Draft or revise a blog post from the planner's outline and research, or from editor notes. Use when the orchestrator needs a full draft or a revision.",
+    "Senior Writer. Draft or revise a blog post from the research outline, or from the editor notes the orchestrator selected. Use for the first draft and each revision.",
 });

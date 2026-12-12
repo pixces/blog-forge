@@ -2,5 +2,5 @@ import { defineAgent } from "@grok/agent-sdk";
 
 export default defineAgent({
   description:
-    "Research a blog topic and return an outline, key points, and source notes. Use when the orchestrator needs the structure and research before drafting.",
+    "Senior Research Specialist. Research a blog topic with a small source set and return a short outline, key points, and source notes. Use before the first draft.",
 });

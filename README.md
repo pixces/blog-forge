@@ -1,10 +1,12 @@
 # Blog desk
 
-Blog desk turns a topic into a blog post that is ready to publish. You chat with one orchestrator. It coordinates three specialists:
+Blog desk turns a topic into a blog post that is ready to publish. You chat with one orchestrator. It coordinates three senior specialists:
 
-- **Planner** researches the topic and writes the outline.
-- **Writer** drafts the post and revises it from editor notes.
-- **Editor** reviews the draft until it is ready, or until three revision rounds are done.
+- **Senior Research Specialist** researches the topic and writes the outline.
+- **Senior Writer** drafts the post and revises it from editor notes.
+- **Senior Editor** reviews the draft until it is ready, or until two revision rounds are done.
+
+A clear topic is meant to finish in one conversation. Research is capped at a few searches and page reads, and the editor returns only the blocking notes that matter.
 
 The orchestrator decides questions it can settle from the brief. It asks you only when the answer would change the post. It shows you each handoff. The last step is the post and a request for you to confirm it. Nothing is published.
 
@@ -12,7 +14,7 @@ A web app can come later. This version is an Agent SDK agent. You use it in the 
 
 ## Defaults
 
-If you only give a topic, the desk uses a general technical audience, a practical explainer, and about 900 to 1400 words. Say a different audience, angle, or length when you want one.
+If you only give a topic, the desk uses a general technical audience, a practical explainer, and about 800 to 1100 words. Say a different audience, angle, or length when you want one.
 
 ## Run it locally
 
@@ -51,5 +53,5 @@ The first deploy prints an alias token once. Save it in a password manager. Mana
 ## Layout
 
 - `bot/instructions.md` is the orchestrator.
-- `bot/subagents/planner`, `writer`, and `editor` are the specialists.
+- `bot/subagents/planner`, `writer`, and `editor` are the Senior Research Specialist, Senior Writer, and Senior Editor.
 - `bot/tools/save_desk.ts` and `load_desk.ts` keep the brief, research, draft, and review for the conversation.

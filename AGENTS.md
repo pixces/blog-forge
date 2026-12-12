@@ -19,7 +19,7 @@ Run the CLI under Node, never Bun.
 ## Layout
 
 - `bot/instructions.md` is the orchestrator prompt.
-- `bot/subagents/<role>/` holds the planner, writer, and editor.
+- `bot/subagents/<role>/` holds the Senior Research Specialist, Senior Writer, and Senior Editor.
 - `bot/tools/<name>.ts` is one tool per file. The filename is the tool name.
 - `bot/lib/` is shared code. Never discovered.
 - `evals/` is filesystem evals (`evals/evals.config.ts` required).

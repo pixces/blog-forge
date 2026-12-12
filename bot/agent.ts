@@ -3,7 +3,7 @@ import { defineAgent } from "@grok/agent-sdk";
 export default defineAgent({
   name: "Blog desk",
   description:
-    "Turns a topic into a publish-ready blog post by coordinating a planner, a writer, and an editor.",
+    "Turns a topic into a publish-ready blog post by coordinating a Senior Research Specialist, a Senior Writer, and a Senior Editor.",
   model: {
     id: "grok-4.7",
     params: [
