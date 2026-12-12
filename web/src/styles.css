@@ -1,0 +1,164 @@
+:root {
+  color: #241c16;
+  background: #f3ecdf;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mast {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #d9cbb8;
+}
+
+.mark {
+  width: 0.85rem;
+  height: 2.4rem;
+  background: #7d2e24;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+h1,
+h2 {
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  font-weight: 500;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.mast .text-button {
+  margin-left: auto;
+}
+
+.text-button,
+.composer button,
+.gate button {
+  border: 1px solid #241c16;
+  background: #241c16;
+  color: #f3ecdf;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.text-button {
+  background: transparent;
+  color: #241c16;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+.desk,
+.gate {
+  width: min(46rem, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.desk {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1.5rem;
+}
+
+.thread {
+  flex: 1;
+  overflow: auto;
+  padding: 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.empty {
+  color: #5c5148;
+}
+
+.note {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #e4d8c6;
+}
+
+.note p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.role {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7d2e24;
+  margin-bottom: 0.25rem !important;
+}
+
+.note.status p:last-child {
+  color: #5c5148;
+  font-size: 0.92rem;
+}
+
+.composer,
+.gate form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.gate {
+  padding-top: 3rem;
+}
+
+.gate form {
+  max-width: 34rem;
+}
+
+label {
+  font-size: 0.85rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #cbbba6;
+  background: #fffaf3;
+  color: #241c16;
+  padding: 0.7rem 0.75rem;
+}
+
+.error {
+  color: #7d2e24;
+  margin: 0;
+}

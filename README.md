@@ -10,7 +10,20 @@ A clear topic is meant to finish in one conversation. Research is capped at a fe
 
 The orchestrator decides questions it can settle from the brief. It asks you only when the answer would change the post. It shows you each handoff. The last step is the post and a request for you to confirm it. After you confirm, the post is saved as `posts/<title>.md` in the repository you started the agent from. Nothing is published.
 
-A web app can come later. This version is an Agent SDK agent. You use it in the agent playground.
+The `web-app` branch also serves a local React desk. The playground agent on `main` is unchanged.
+
+## Web desk
+
+On the `web-app` branch, two processes serve the desk in the browser. The page asks for a Cursor API key and sends it only as a request header. The server deletes `CURSOR_API_KEY`, `CURSOR_API_KEY_FILE`, `CURSOR_SERVICE_ACCOUNT_KEY`, and `GROK_BUILD_API_KEY` from its own environment before it loads the agent SDK, and it passes the visitor's key on each turn. The key is not written into source files, `.env`, or the desk snapshot.
+
+```bash
+npm install
+npm --prefix web install
+npm run app
+npm run web
+```
+
+Open http://127.0.0.1:5173. Paste a key from your own Cursor account, then give the desk a topic. Confirming the post still writes `posts/<title>.md`.
 
 ## Defaults
 
