@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, relative } from "node:path";
-import type { SDKCustomTool } from "@cursor/sdk";
+import type { SDKCustomTool, SDKCustomToolResult, SDKJsonValue } from "@cursor/sdk";
 import * as z from "zod/v4";
 import { findRepoRoot, postPath } from "../bot/lib/post-file.ts";
 
@@ -69,7 +69,11 @@ const deskJsonSchema = {
     "editorReady",
     "confirmed",
   ],
-} as const;
+};
+
+function toolSchema(schema: Record<string, SDKJsonValue>): Record<string, SDKJsonValue> {
+  return schema;
+}
 
 export function createDeskTools(
   workspace: string,
@@ -80,7 +84,11 @@ export function createDeskTools(
     load_desk: {
       description:
         "Load the blog desk snapshot for this conversation. Call it at the start of a follow-up turn before deciding the next specialist. Returns found false when this conversation has no saved desk yet.",
-      inputSchema: { type: "object", additionalProperties: false, properties: {} },
+      inputSchema: toolSchema({
+        type: "object",
+        additionalProperties: false,
+        properties: {},
+      }),
       annotations: { readOnlyHint: true, idempotentHint: true },
       execute() {
         const desk = getDesk();
@@ -93,9 +101,9 @@ export function createDeskTools(
     save_desk: {
       description:
         "Save the current blog desk snapshot for this conversation. Call it after the brief, after each specialist result, and before asking the user to confirm. This stores session state. It does not publish the post.",
-      inputSchema: deskJsonSchema,
+      inputSchema: toolSchema(deskJsonSchema),
       annotations: { idempotentHint: true },
-      async execute(args) {
+      async execute(args): Promise<SDKCustomToolResult> {
         const parsed = deskStateSchema.safeParse(args);
         if (!parsed.success) {
           return { saved: false, error: "Invalid desk snapshot." };
@@ -110,7 +118,7 @@ export function createDeskTools(
     save_post: {
       description:
         "Save the confirmed blog post as a Markdown file in the repository the agent was started from. Call this only after the user confirms the post. It writes posts/<title-slug>.md and does not publish the post.",
-      inputSchema: {
+      inputSchema: toolSchema({
         type: "object",
         additionalProperties: false,
         properties: {
@@ -118,8 +126,8 @@ export function createDeskTools(
           markdown: { type: "string", minLength: 1 },
         },
         required: ["title", "markdown"],
-      },
-      async execute(args) {
+      }),
+      async execute(args): Promise<SDKCustomToolResult> {
         const parsed = z
           .object({
             title: z.string().min(1),

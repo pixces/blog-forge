@@ -14,4 +14,6 @@ for (const name of ownerCredentialEnv) {
   delete process.env[name];
 }
 
+export {};
+
 await import("./main.ts");
