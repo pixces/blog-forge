@@ -55,11 +55,13 @@ function modelSelection(modelId: string): ModelSelection {
 
 export class DeskSessions {
   private readonly sessions = new Map<string, DeskSession>();
+  private readonly root: string;
+  private readonly prompts: DeskPrompts;
 
-  constructor(
-    private readonly root: string,
-    private readonly prompts: DeskPrompts,
-  ) {}
+  constructor(root: string, prompts: DeskPrompts) {
+    this.root = root;
+    this.prompts = prompts;
+  }
 
   async run(input: {
     apiKey: string;
@@ -222,10 +224,10 @@ export class DeskSessions {
 }
 
 export class SessionError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
     super(message);
+    this.status = status;
   }
 }
